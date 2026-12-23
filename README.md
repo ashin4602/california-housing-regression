@@ -6,7 +6,7 @@ model to predict median house prices, then checked it against a simple baseline.
 ## Results
 | Model | Test MAE | Test RMSE | R² |
 |---|---|---|---|
-| Baseline (always the average price) | 0.906 | ~1.15 | ~0.00 |
+| Baseline (always the average price) | 0.906 | 1.1455 | -0.00022 |
 | Linear Regression | 0.533 | 0.746 | 0.576 |
 
 ## What is MAE?
