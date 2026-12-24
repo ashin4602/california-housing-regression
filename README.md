@@ -1,29 +1,44 @@
-# California Housing: Predicting House Prices
+# California Housing Price Prediction
 
-I explored the California Housing dataset and trained a Linear Regression
-model to predict median house prices, then checked it against a simple baseline.
+Predicting median house values with regression models, built over two weeks as a beginner machine learning project.
 
-## Results
-| Model | Test MAE | Test RMSE | R² |
-|---|---|---|---|
-| Baseline (always the average price) | 0.906 | 1.1455 | -0.00022 |
-| Linear Regression | 0.533 | 0.746 | 0.576 |
+## Week 1: Baseline and Linear Regression
 
-## What is MAE?
-MAE (Mean Absolute Error) is the average size of the model's mistakes.
-Prices are in units of $100,000, so on average the prediction is off by about $53,300.
-The baseline is off by about $90,600, so the model is a big improvement.
+- Explored the data with plots
+- Split it into training and test sets
+- Compared a mean-prediction baseline with Linear Regression
+- Plotted predicted vs actual values
 
-## Key findings
-- Median income is the feature most related to price.
-- House age has almost no relationship with price.
-- Prices are capped at 5.0 ($500,000) in this dataset, so about 1,000 districts
-  sit at the cap. This is a data limitation and makes high prices harder to predict.
+| Model | MAE |
+|---|---|
+| Mean baseline | 0.906 |
+| Linear Regression | 0.533 |
 
-## Other metrics
-- **RMSE**: like MAE but squares errors first, so big misses count more.
-- **R²**: the share of price variation the model explains (0 to 1).
+Linear Regression also scored an RMSE of 0.746 and an R² of 0.576.
 
-## Run it
-pip install pandas matplotlib scikit-learn jupyter
-jupyter notebook housing.ipynb
+## Week 2: Tree Models
+
+- Trained a Decision Tree and plotted how tree depth affects overfitting
+- Trained a Random Forest
+- Added a bedroom ratio feature
+- Checked feature importances
+- Compared models using 5-fold cross-validation
+- Saved the model with joblib
+
+| Model | 5-fold CV MAE |
+|---|---|
+| Linear Regression | 0.529 |
+| Decision Tree | 0.423 |
+| Random Forest | 0.348 |
+
+**Random Forest performed best**, with a CV MAE about 34% lower than Linear Regression.
+
+## Notes
+
+- Target values are in units of $100,000, so an MAE of 0.348 is about $34,800.
+- Lower MAE and RMSE are better.
+- The saved model file is not included in this repository because of its size.
+
+## Tools
+
+Python, scikit-learn, Jupyter Notebook
